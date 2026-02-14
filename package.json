@@ -1,11 +1,24 @@
 {
-  "name": "lakrits",
-  "private": true,
-  "version": "0.0.0",
+  "name": "lakrits-ui",
+  "private": false,
+  "version": "0.0.1",
   "type": "module",
+  "main": "./dist/lakrits-ui.umd.cjs",
+  "module": "./dist/lakrits-ui.js",
+  "types": "./dist/components/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/lakrits-ui.js",
+      "require": "./dist/lakrits-ui.umd.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --project tsconfig.build.json && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
