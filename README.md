@@ -4,15 +4,19 @@
 
 A modern React component library built with Tailwind CSS and TypeScript.
 
----
+</div>
 
 ## Features
 
-- **Tailwind CSS Native** — Built on Tailwind CSS 4 with zero runtime CSS-in-JS overhead
-- **Variant-Driven** — Powered by Class Variance Authority (CVA) for consistent, composable component variants
-- **Fully Typed** — Written in TypeScript with exported type definitions out of the box
-- **Themeable** — Override the primary color palette via CSS custom properties using Tailwind's `@theme` directive
-- **Accessible** — Components include proper ARIA attributes and keyboard support
+**Tailwind CSS Native** — Built on Tailwind CSS 4 with zero runtime CSS-in-JS overhead
+
+**Variant-Driven** — Powered by Class Variance Authority (CVA) for consistent, composable component variants
+
+**Fully Typed** — Written in TypeScript with exported type definitions out of the box
+
+**Themeable** — Override the primary color palette via CSS custom properties using Tailwind's `@theme` directive
+
+**Accessible** — Components include proper ARIA attributes and keyboard support
 
 ## Installation
 
