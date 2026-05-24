@@ -1,73 +1,72 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# lakrits-ui
 
-Currently, two official plugins are available:
+A modern React component library built with Tailwind CSS and TypeScript.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Tailwind CSS Native** — Built on Tailwind CSS 4 with zero runtime CSS-in-JS overhead
+- **Variant-Driven** — Powered by Class Variance Authority (CVA) for consistent, composable component variants
+- **Fully Typed** — Written in TypeScript with exported type definitions out of the box
+- **Themeable** — Override the primary color palette via CSS custom properties using Tailwind's `@theme` directive
+- **Accessible** — Components include proper ARIA attributes and keyboard support
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install lakrits-ui
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Peer Dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install react react-dom tailwindcss
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Quick Start
+
+Import the stylesheet and start using components:
+
+```tsx
+import "lakrits-ui/dist/style.css";
+import { Button } from "lakrits-ui";
+
+function App() {
+  return (
+    <Button variant="solid" size="md" onClick={() => alert("Hello!")}>
+      Get Started
+    </Button>
+  );
+}
+```
+
+## Components
+
+| Component  | Variants                           | Sizes              | Key Features                                      |
+| ---------- | ---------------------------------- | ------------------ | ------------------------------------------------- |
+| **Button** | `solid` · `outline` · `text`       | `sm` · `md` · `lg` | Disabled state, full-width default                |
+| **Input**  | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Error state, `aria-invalid`                       |
+| **Select** | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Custom chevron, error state                       |
+| **Card**   | `elevated` · `outlined` · `filled` | `sm` · `md` · `lg` | Polymorphic `as` prop                             |
+| **Alert**  | `solid` · `subtle`                 | —                  | `info` · `success` · `warning` · `error` statuses |
+
+## Documentation
+
+Explore all components interactively with Storybook:
+
+```bash
+npm run storybook
+```
+
+## Development
+
+```bash
+npm run dev              # Start dev server
+npm run build            # Build for production
+npm run lint             # Run ESLint
+npm run storybook        # Launch Storybook
+npm run build-storybook  # Build static Storybook
 ```
