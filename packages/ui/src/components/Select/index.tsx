@@ -44,7 +44,7 @@ const selectStyles = cva(
         variant: "outline",
         error: false,
         className:
-          "border-gray-300 focus:border-primary-500 focus:ring-primary-500/20",
+          "border-gray-300 focus:border-blue-500 focus:ring-blue-500/20",
       },
       {
         variant: "outline",
@@ -56,7 +56,7 @@ const selectStyles = cva(
         variant: "filled",
         error: false,
         className:
-          "bg-gray-100 hover:bg-gray-200 focus:bg-white focus:ring-primary-500/20",
+          "bg-gray-100 hover:bg-gray-200 focus:bg-white focus:ring-blue-500/20",
       },
       {
         variant: "filled",
@@ -68,7 +68,7 @@ const selectStyles = cva(
       {
         variant: "flushed",
         error: false,
-        className: "border-b-gray-300 focus:border-b-primary-500 focus:ring-0",
+        className: "border-b-gray-300 focus:border-b-blue-500 focus:ring-0",
       },
       {
         variant: "flushed",

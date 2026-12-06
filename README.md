@@ -1,76 +1,35 @@
-<div align="center">
+# Lakrits
 
-# lakrits-ui
+Lakrits is a composable React UI component library and its documentation website, managed together as an npm workspace.
 
-A modern React component library built with Tailwind CSS and TypeScript.
+## Workspaces
 
-</div>
+- `packages/ui` — the `lakrits-ui` component package and Storybook
+- `apps/website` — the public Next.js website
 
-## Features
+## Development
 
-**Tailwind CSS Native** — Built on Tailwind CSS 4 with zero runtime CSS-in-JS overhead
-
-**Variant-Driven** — Powered by Class Variance Authority (CVA) for consistent, composable component variants
-
-**Fully Typed** — Written in TypeScript with exported type definitions out of the box
-
-**Themeable** — Override the primary color palette via CSS custom properties using Tailwind's `@theme` directive
-
-**Accessible** — Components include proper ARIA attributes and keyboard support
-
-## Installation
+Install all workspace dependencies from the repository root:
 
 ```bash
-npm install lakrits-ui
+npm install
 ```
 
-### Peer Dependencies
+Run the website:
 
 ```bash
-npm install react react-dom tailwindcss
+npm run dev
 ```
 
-## Quick Start
-
-Import the stylesheet and start using components:
-
-```tsx
-import "lakrits-ui/dist/style.css";
-import { Button } from "lakrits-ui";
-
-function App() {
-  return (
-    <Button variant="solid" size="md" onClick={() => alert("Hello!")}>
-      Get Started
-    </Button>
-  );
-}
-```
-
-## Components
-
-| Component  | Variants                           | Sizes              | Key Features                                      |
-| ---------- | ---------------------------------- | ------------------ | ------------------------------------------------- |
-| **Button** | `solid` · `outline` · `text`       | `sm` · `md` · `lg` | Disabled state, full-width default                |
-| **Input**  | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Error state, `aria-invalid`                       |
-| **Select** | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Custom chevron, error state                       |
-| **Card**   | `elevated` · `outlined` · `filled` | `sm` · `md` · `lg` | Polymorphic `as` prop                             |
-| **Alert**  | `solid` · `subtle`                 | —                  | `info` · `success` · `warning` · `error` statuses |
-
-## Documentation
-
-Explore all components interactively with Storybook:
+Run the UI library in Storybook:
 
 ```bash
 npm run storybook
 ```
 
-## Development
+Build or lint every workspace:
 
 ```bash
-npm run dev              # Start dev server
-npm run build            # Build for production
-npm run lint             # Run ESLint
-npm run storybook        # Launch Storybook
-npm run build-storybook  # Build static Storybook
+npm run build
+npm run lint
 ```
