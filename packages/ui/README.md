@@ -14,7 +14,7 @@ A modern React component library built with Tailwind CSS and TypeScript.
 
 **Fully Typed** — Written in TypeScript with exported type definitions out of the box
 
-**Customizable** — Uses Tailwind's default palette and merges consumer-provided `className` overrides
+**Themeable** — Override the primary color palette via CSS custom properties using Tailwind's `@theme` directive
 
 **Accessible** — Components include proper ARIA attributes and keyboard support
 
