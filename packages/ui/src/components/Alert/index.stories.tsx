@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Alert } from ".";
+import { Alert, AlertDescription, AlertTitle } from ".";
 
 const meta: Meta<typeof Alert> = {
   title: "Components/Alert",
@@ -13,6 +13,22 @@ const meta: Meta<typeof Alert> = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const InfoIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </svg>
+);
 
 export const Info: Story = {
   args: {
@@ -84,10 +100,10 @@ export const WithTitle: Story = {
     variant: "subtle",
     children: (
       <>
-        <h4 style={{ fontWeight: "bold", marginBottom: "0.25rem" }}>
-          Success!
-        </h4>
-        <p>Your account has been created successfully.</p>
+        <AlertTitle>Success!</AlertTitle>
+        <AlertDescription>
+          Your account has been created successfully.
+        </AlertDescription>
       </>
     ),
   },
@@ -99,13 +115,29 @@ export const MultiLine: Story = {
     variant: "subtle",
     children: (
       <>
-        <h4 style={{ fontWeight: "bold", marginBottom: "0.5rem" }}>
-          There were 2 errors with your submission
-        </h4>
-        <ul style={{ marginLeft: "1.25rem", listStyle: "disc" }}>
-          <li>Email address is required</li>
-          <li>Password must be at least 8 characters</li>
-        </ul>
+        <AlertTitle>There were 2 errors with your submission</AlertTitle>
+        <AlertDescription>
+          <ul className="ml-5 list-disc">
+            <li>Email address is required</li>
+            <li>Password must be at least 8 characters</li>
+          </ul>
+        </AlertDescription>
+      </>
+    ),
+  },
+};
+
+export const WithIcon: Story = {
+  args: {
+    status: "info",
+    variant: "subtle",
+    children: (
+      <>
+        <InfoIcon />
+        <AlertTitle>Heads up</AlertTitle>
+        <AlertDescription>
+          A leading icon gets its own column next to the title and description.
+        </AlertDescription>
       </>
     ),
   },

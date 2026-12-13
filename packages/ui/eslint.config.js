@@ -22,12 +22,12 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
-    rules: {
-      "@typescript-eslint/no-explicit-any": "off",
-    },
   },
   {
-    files: ["src/components/index.tsx"],
+    // Library components export their CVA style functions alongside the
+    // component (same as shadcn/ui). This only costs a full module reload in
+    // dev instead of fast refresh, so the rule doesn't apply here.
+    files: ["src/components/**/*.{ts,tsx}"],
     rules: {
       "react-refresh/only-export-components": "off",
     },

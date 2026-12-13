@@ -22,7 +22,7 @@ export default defineConfig({
   },
   build: {
     lib: {
-      entry: resolve(dirname, "src/components/index.tsx"),
+      entry: resolve(dirname, "src/components/index.ts"),
       name: "LakritsUI",
       fileName: (format) => `lakrits-ui.${format === 'es' ? 'js' : 'umd.cjs'}`,
     },

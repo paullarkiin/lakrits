@@ -75,11 +75,33 @@ function App() {
 
 | Component  | Variants                           | Sizes              | Key Features                                      |
 | ---------- | ---------------------------------- | ------------------ | ------------------------------------------------- |
-| **Button** | `solid` · `outline` · `text`       | `sm` · `md` · `lg` | Disabled state, full-width default                |
-| **Input**  | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Error state, `aria-invalid`                       |
-| **Select** | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Custom chevron, error state                       |
-| **Card**   | `elevated` · `outlined` · `filled` | `sm` · `md` · `lg` | Polymorphic `as` prop                             |
-| **Alert**  | `solid` · `subtle`                 | —                  | `info` · `success` · `warning` · `error` statuses |
+| **Button** | `solid` · `outline` · `text`       | `sm` · `md` · `lg` | Disabled & focus states, `fullWidth` prop, icons in children |
+| **Input**  | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Error state via `error` or `aria-invalid`         |
+| **Select** | `outline` · `filled` · `flushed`   | `sm` · `md` · `lg` | Custom chevron, error state via `error` or `aria-invalid` |
+| **Card**   | `elevated` · `outline` · `filled`  | `sm` · `md` · `lg` | `as` prop; `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` |
+| **Alert**  | `solid` · `subtle`                 | —                  | `info` · `success` · `warning` · `error` statuses; `AlertTitle`, `AlertDescription` |
+
+### Composing Card and Alert
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Pro plan</CardTitle>
+    <CardDescription>Billed monthly</CardDescription>
+  </CardHeader>
+  <CardContent>€9 / month</CardContent>
+  <CardFooter>
+    <Button>Upgrade</Button>
+  </CardFooter>
+</Card>
+
+<Alert status="error">
+  <AlertTitle>Something went wrong</AlertTitle>
+  <AlertDescription>Please try again.</AlertDescription>
+</Alert>
+```
+
+Every component and part sets a `data-slot` attribute (e.g. `data-slot="card-title"`) you can target from CSS or tests.
 
 ## Documentation
 
