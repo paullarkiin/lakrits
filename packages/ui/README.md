@@ -30,12 +30,36 @@ npm install lakrits-ui
 npm install react react-dom tailwindcss
 ```
 
+Requires React 19 and Tailwind CSS 4.
+
 ## Quick Start
 
-Import the stylesheet and start using components:
+lakrits-ui ships no CSS of its own — components use Tailwind utility classes that your app's Tailwind build generates. In your main CSS file, tell Tailwind to scan the library and define the `primary` palette:
+
+```css
+@import "tailwindcss";
+
+/* Path is relative to this CSS file */
+@source "../node_modules/lakrits-ui/dist";
+
+@theme {
+  --color-primary-50: var(--color-blue-50);
+  --color-primary-100: var(--color-blue-100);
+  --color-primary-200: var(--color-blue-200);
+  --color-primary-300: var(--color-blue-300);
+  --color-primary-400: var(--color-blue-400);
+  --color-primary-500: var(--color-blue-500);
+  --color-primary-600: var(--color-blue-600);
+  --color-primary-700: var(--color-blue-700);
+  --color-primary-800: var(--color-blue-800);
+  --color-primary-900: var(--color-blue-900);
+  --color-primary-950: var(--color-blue-950);
+}
+```
+
+Then use the components:
 
 ```tsx
-import "lakrits-ui/dist/style.css";
 import { Button } from "lakrits-ui";
 
 function App() {
