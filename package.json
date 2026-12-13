@@ -14,7 +14,8 @@
     "build:site": "npm run build --workspace=lakrits-site",
     "build:ui": "npm run build --workspace=lakrits-ui",
     "build-storybook": "npm run build-storybook --workspace=lakrits-ui",
-    "lint": "npm run lint --workspaces --if-present"
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
   },
   "packageManager": "npm@11.12.1"
 }
