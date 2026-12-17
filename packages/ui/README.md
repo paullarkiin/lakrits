@@ -1,6 +1,6 @@
 <div align="center">
 
-# lakrits-ui
+# @lakrits/ui
 
 A modern React component library built with Tailwind CSS and TypeScript.
 
@@ -21,7 +21,7 @@ A modern React component library built with Tailwind CSS and TypeScript.
 ## Installation
 
 ```bash
-npm install lakrits-ui
+npm install @lakrits/ui
 ```
 
 ### Peer Dependencies
@@ -34,13 +34,13 @@ Requires React 19 and Tailwind CSS 4.
 
 ## Quick Start
 
-lakrits-ui ships no CSS of its own — components use Tailwind utility classes that your app's Tailwind build generates. In your main CSS file, tell Tailwind to scan the library and define the `primary` palette:
+`@lakrits/ui` ships no CSS of its own — components use Tailwind utility classes that your app's Tailwind build generates. In your main CSS file, tell Tailwind to scan the library and define the `primary` palette:
 
 ```css
 @import "tailwindcss";
 
 /* Path is relative to this CSS file */
-@source "../node_modules/lakrits-ui/dist";
+@source "../node_modules/@lakrits/ui/dist";
 
 @theme {
   --color-primary-50: var(--color-blue-50);
@@ -60,7 +60,7 @@ lakrits-ui ships no CSS of its own — components use Tailwind utility classes t
 Then use the components:
 
 ```tsx
-import { Button } from "lakrits-ui";
+import { Button } from "@lakrits/ui";
 
 function App() {
   return (

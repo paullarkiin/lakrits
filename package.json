@@ -9,11 +9,11 @@
   "scripts": {
     "dev": "npm run dev --workspace=lakrits-site",
     "dev:site": "npm run dev --workspace=lakrits-site",
-    "storybook": "npm run storybook --workspace=lakrits-ui",
+    "storybook": "npm run storybook --workspace=@lakrits/ui",
     "build": "npm run build --workspaces --if-present",
     "build:site": "npm run build --workspace=lakrits-site",
-    "build:ui": "npm run build --workspace=lakrits-ui",
-    "build-storybook": "npm run build-storybook --workspace=lakrits-ui",
+    "build:ui": "npm run build --workspace=@lakrits/ui",
+    "build-storybook": "npm run build-storybook --workspace=@lakrits/ui",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },

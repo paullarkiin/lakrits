@@ -1,6 +1,9 @@
 {
-  "name": "lakrits-ui",
-  "private": false,
+  "name": "@lakrits/ui",
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.0.1",
   "type": "module",
   "main": "./dist/lakrits-ui.umd.cjs",

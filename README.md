@@ -4,7 +4,7 @@ Lakrits is a composable React UI component library and its documentation website
 
 ## Workspaces
 
-- `packages/ui` — the `lakrits-ui` component package and Storybook
+- `packages/ui` — the `@lakrits/ui` component package and Storybook
 - `apps/website` — the public Next.js website
 
 ## Development
