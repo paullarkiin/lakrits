@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f8f8;
+  --foreground: #171717;
+  --text-color-on-bg: #202124;
+  --text-color-on-bg-variant: #656564;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-serif: var(--font-manrope);
+  --color-on-bg: var(--text-color-on-bg);
+  --color-on-bg-variant: var(--text-color-on-bg-variant);
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, hsla(0, 0%, 0%, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 200px 80px;
+  background-repeat: round;
+  color: var(--foreground);
+  font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
+}

@@ -1,10 +1,21 @@
 import { cn } from "@/utils";
 import { cva, type VariantProps } from "class-variance-authority";
-import { forwardRef, type ComponentProps } from "react";
+import { type ComponentProps } from "react";
 
-const alertStyles = cva(
+export const alertStyles = cva(
   // default styles
-  ["rounded-md", "border", "p-4"],
+  [
+    "rounded-md",
+    "border",
+    "p-4",
+    // A leading <svg> gets its own column; title and description sit beside it
+    "has-[>svg]:grid",
+    "has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr]",
+    "has-[>svg]:gap-x-3",
+    "[&>svg]:size-4",
+    "[&>svg]:translate-y-0.5",
+    "[&>svg]:text-current",
+  ],
   {
     variants: {
       variant: {
@@ -69,24 +80,36 @@ const alertStyles = cva(
   }
 );
 
-type AlertProps = ComponentProps<"div"> &
-  VariantProps<typeof alertStyles> & {
-    status?: "info" | "success" | "warning" | "error";
-  };
+export type AlertProps = ComponentProps<"div"> & VariantProps<typeof alertStyles>;
 
-export const Alert = forwardRef<HTMLDivElement, AlertProps>(
-  ({ variant, status, className, children, ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        role="alert"
-        className={cn(alertStyles({ variant, status, className }))}
-        {...props}
-      >
-        {children}
-      </div>
-    );
-  }
+export const Alert = ({ variant, status, className, ...props }: AlertProps) => {
+  return (
+    <div
+      data-slot="alert"
+      className={cn(alertStyles({ variant, status, className }))}
+      {...props}
+    />
+  );
+};
+
+export const AlertTitle = ({ className, ...props }: ComponentProps<"div">) => (
+  <div
+    data-slot="alert-title"
+    className={cn(
+      "col-start-2 font-semibold leading-tight not-last:mb-1",
+      className,
+    )}
+    {...props}
+  />
 );
 
-Alert.displayName = "Alert";
+export const AlertDescription = ({
+  className,
+  ...props
+}: ComponentProps<"div">) => (
+  <div
+    data-slot="alert-description"
+    className={cn("col-start-2 text-sm leading-relaxed", className)}
+    {...props}
+  />
+);
